@@ -25,8 +25,15 @@ RUN apk add --no-cache \
     gd \
     zip \
     intl \
-    redis \
     && rm -rf /tmp/* /var/cache/apk/* /usr/local/bin/install-php-extensions
+
+# Pin phpredis to 6.3.0: 6.4.0 adds a phpser configure prompt that fails
+# without the phpser extension headers (Cannot find php_phpser_api.h).
+RUN apk add --no-cache --virtual .redis-build-deps $PHPIZE_DEPS \
+    && pecl install redis-6.3.0 \
+    && docker-php-ext-enable redis \
+    && apk del .redis-build-deps \
+    && rm -rf /tmp/* /var/cache/apk/*
 
 # Configure Alpine Nginx
 COPY docker/nginx/conf.d/app.conf /etc/nginx/http.d/default.conf
