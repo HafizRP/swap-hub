@@ -3,7 +3,7 @@
  * Comprehensive PWA caching, offline fallback, and background sync helper.
  */
 
-const CACHE_VERSION = 'swaphub-v1.0.2';
+const CACHE_VERSION = 'swaphub-v1.0.3';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -24,7 +24,9 @@ const PRECACHE_ASSETS = [
     '/icons/icon-512x512.png',
     '/icons/icon-512x512-maskable.png',
     '/icons/apple-touch-icon.png',
-    'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css'
+    '/fonts/inter-latin-wght-normal.woff2',
+    '/fonts/plus-jakarta-sans-latin-wght-normal.woff2',
+    '/fonts/jetbrains-mono-latin-wght-normal.woff2'
 ];
 
 // Domains/Paths to bypass caching (Real-time WebSockets, auth, Livewire updates)

@@ -25,6 +25,8 @@ class ChatPage extends Component
 
     public $activeTab = 'chat'; // chat, tasks, files
 
+    public $quickTasks = [];
+
     public function mount($conversation = null)
     {
         if ($conversation) {
@@ -51,13 +53,34 @@ class ChatPage extends Component
             abort(403);
         }
 
-        // Load messages
+        // Load messages (bounded to the most recent 100 to keep Livewire payloads light)
         $this->loadMessages();
+
+        $this->loadQuickTasks();
+    }
+
+    protected function loadQuickTasks(): void
+    {
+        $this->quickTasks = [];
+
+        if ($this->conversation && $this->conversation->type === 'project' && $this->conversation->project) {
+            $this->quickTasks = \App\Models\Task::where('project_id', $this->conversation->project->id)
+                ->where('assigned_to', auth()->id())
+                ->where('status', '!=', 'done')
+                ->latest()
+                ->take(3)
+                ->get()
+                ->toArray();
+        }
     }
 
     public function setTab($tab)
     {
         $this->activeTab = $tab;
+
+        if ($tab === 'chat') {
+            $this->loadQuickTasks();
+        }
     }
 
     #[On('conversation-switched')]
@@ -83,8 +106,11 @@ class ChatPage extends Component
 
         $this->messages = $this->conversation->messages()
             ->with(['user', 'attachments'])
-            ->orderBy('created_at', 'asc')
+            ->orderByDesc('created_at')
+            ->take(100)
             ->get()
+            ->reverse()
+            ->values()
             ->map(function ($message) {
                 return [
                     'id' => $message->id,
@@ -209,19 +235,8 @@ class ChatPage extends Component
 
     public function render()
     {
-        $quickTasks = [];
-
-        if ($this->conversation && $this->conversation->type === 'project' && $this->conversation->project) {
-            $quickTasks = \App\Models\Task::where('project_id', $this->conversation->project->id)
-                ->where('assigned_to', auth()->id())
-                ->where('status', '!=', 'done')
-                ->latest()
-                ->take(3)
-                ->get();
-        }
-
         return view('livewire.chat.chat-page', [
-            'quickTasks' => $quickTasks,
+            'quickTasks' => $this->quickTasks,
         ]);
     }
 }

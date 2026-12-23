@@ -13,8 +13,9 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-            sans: ['Inter', ...defaultTheme.fontFamily.sans],
-            display: ['Inter', ...defaultTheme.fontFamily.sans],
+            sans: ['Inter Variable', 'Inter', ...defaultTheme.fontFamily.sans],
+            display: ['Inter Variable', 'Inter', ...defaultTheme.fontFamily.sans],
+            mono: ['JetBrains Mono Variable', 'JetBrains Mono', ...defaultTheme.fontFamily.mono],
             },
             colors: {
                 brand: {

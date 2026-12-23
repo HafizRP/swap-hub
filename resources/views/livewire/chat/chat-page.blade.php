@@ -33,7 +33,7 @@
                                 @endphp
  
                                 @if($conversation->type === 'direct')
-                                    <img src="{{ $avatar }}" class="w-10 h-10 rounded-lg object-cover border border-stone-200 dark:border-stone-800 shadow-xs" alt="{{ $title }}">
+                                    <img src="{{ $avatar }}" loading="lazy" decoding="async" class="w-10 h-10 rounded-lg object-cover border border-stone-200 dark:border-stone-800 shadow-xs" alt="{{ $title }}">
                                 @else
                                     <div class="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white shadow-xs shrink-0">
                                         <i class="bi bi-folder-fill text-base"></i>
@@ -124,7 +124,7 @@
                                             <!-- Avatar -->
                                             @if(!$isOwn)
                                                 @if(!$isSameUser)
-                                                    <img src="{{ $msg['user_avatar'] }}" class="w-8 h-8 rounded-xl object-cover border border-stone-200 dark:border-stone-800 shrink-0" 
+                                                    <img src="{{ $msg['user_avatar'] }}" loading="lazy" decoding="async" class="w-8 h-8 rounded-xl object-cover border border-stone-200 dark:border-stone-800 shrink-0"
                                                         title="{{ $msg['user_name'] }}" alt="{{ $msg['user_name'] }}">
                                                 @else
                                                     <div class="w-8 shrink-0"></div>
@@ -153,7 +153,7 @@
                                                                 <div role="button" onclick="openGallery(@js($msg['attachments']), '{{ $att['id'] }}')" 
                                                                      class="overflow-hidden rounded-xl shadow-xs border border-stone-200 dark:border-stone-800 transition hover-lift shrink-0 cursor-pointer">
                                                                     <img src="{{ $att['file_path'] }}"
-                                                                         class="block max-h-48 max-w-full object-cover" alt="Attachment">
+                                                                         loading="lazy" decoding="async" class="block max-h-48 max-w-full object-cover" alt="Attachment">
                                                                 </div>
                                                             @else
                                                                 <a href="{{ $att['file_path'] }}" target="_blank"
@@ -297,9 +297,9 @@
                                         <div class="flex items-center flex-wrap gap-1 min-w-0 cursor-pointer"
                                             wire:click.prevent="setTab('tasks')">
                                             <span class="text-xs text-stone-700 dark:text-stone-300 truncate max-w-[140px]">
-                                                {{ $task->title }}
+                                                {{ $task['title'] }}
                                             </span>
-                                            @if($task->priority === 'high')
+                                            @if(($task['priority'] ?? null) === 'high')
                                                 <span class="bg-red-50 dark:bg-red-950/40 text-red-600 border border-red-200/60 rounded px-1 text-[8px] font-bold">HIGH</span>
                                             @endif
                                         </div>

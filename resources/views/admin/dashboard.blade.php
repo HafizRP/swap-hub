@@ -268,10 +268,14 @@
     </div>
  
     @push('scripts')
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        @vite('resources/js/admin-dashboard.js')
         <script>
-            const ctx = document.getElementById('userGrowthChart');
-            new Chart(ctx, {
+            document.addEventListener('DOMContentLoaded', function () {
+                const ctx = document.getElementById('userGrowthChart');
+                if (!ctx || typeof window.Chart === 'undefined') {
+                    return;
+                }
+                new window.Chart(ctx, {
                 type: 'line',
                 data: {
                     labels: {!! json_encode(array_column($userGrowth, 'date')) !!},
@@ -301,6 +305,7 @@
                         }
                     }
                 }
+                });
             });
         </script>
     @endpush

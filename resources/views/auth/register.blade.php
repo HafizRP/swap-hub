@@ -38,9 +38,9 @@
             <div class="relative z-10 pt-8 border-t border-white/15">
                 <div class="flex items-center gap-4">
                     <div class="flex -space-x-2">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=faces" alt="Avatar" class="w-9 h-9 rounded-full border-2 border-[#1a1917] object-cover">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=faces" alt="Avatar" class="w-9 h-9 rounded-full border-2 border-[#1a1917] object-cover">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=faces" alt="Avatar" class="w-9 h-9 rounded-full border-2 border-[#1a1917] object-cover">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=faces" alt="Avatar" loading="lazy" decoding="async" class="w-9 h-9 rounded-full border-2 border-[#1a1917] object-cover">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=faces" alt="Avatar" loading="lazy" decoding="async" class="w-9 h-9 rounded-full border-2 border-[#1a1917] object-cover">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=faces" alt="Avatar" loading="lazy" decoding="async" class="w-9 h-9 rounded-full border-2 border-[#1a1917] object-cover">
                         <div class="w-9 h-9 rounded-full border-2 border-[#1a1917] bg-teal-900 text-[11px] font-bold flex items-center justify-center text-white">+5k</div>
                     </div>
                     <div class="text-xs text-stone-300 leading-tight">

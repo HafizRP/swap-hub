@@ -31,11 +31,8 @@ class DashboardController extends Controller
         $collaborationInvitesCount = 0; // Placeholder until Invite model is confirmed
 
         // 3. Notifications (From Chat Messages)
-        // Request: "Notification ambil dari message chat aja"
-        // We fetch the latest 5 messages from conversations the user is part of, excluding their own.
-        $conversationIds = $user->conversations()->pluck('conversations.id');
-
-        $notifications = Message::whereIn('conversation_id', $conversationIds)
+        // Fetch the latest 5 system chat messages from conversations the user is part of.
+        $notifications = Message::whereIn('conversation_id', $user->conversations()->select('conversations.id'))
             ->whereNull('user_id')
             ->latest()
             ->take(5)
@@ -52,11 +49,9 @@ class DashboardController extends Controller
                 ];
             });
 
-        // 4. Recommended (Simple: Not my projects)
-        // Ensure we don't pick projects user is already in
-        $myProjectIds = $user->projects()->pluck('projects.id');
+        // 4. Recommended (Latest active projects the user is not a member of)
         $recommendedProjects = Project::with(['owner', 'members'])
-            ->whereNotIn('id', $myProjectIds)
+            ->whereNotIn('id', $user->projects()->select('projects.id'))
             ->where('status', '!=', 'completed')
             ->orderBy('id', 'desc')
             ->take(3)

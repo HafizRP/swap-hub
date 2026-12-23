@@ -65,7 +65,7 @@
          x-transition:enter-start="opacity-0 translate-y-4"
          x-transition:enter-end="opacity-100 translate-y-0"
          class="fixed bottom-5 right-5 z-50 max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-2xl flex items-center gap-4">
-        <img src="{{ asset('icons/icon-96x96.png') }}" alt="Swap Hub Icon" class="w-12 h-12 rounded-xl object-contain shadow-md shrink-0">
+        <img src="{{ asset('icons/icon-96x96.png') }}" alt="Swap Hub Icon" loading="lazy" decoding="async" class="w-12 h-12 rounded-xl object-contain shadow-md shrink-0">
         <div class="flex-1 min-w-0">
             <div class="flex items-center gap-1.5">
                 <h4 class="text-sm font-bold text-slate-900 dark:text-white truncate">Pasang Swap Hub</h4>

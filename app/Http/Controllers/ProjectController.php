@@ -71,6 +71,7 @@ class ProjectController extends Controller
         if (Auth::check()) {
             $matcher = app(SkillMatchingService::class);
             $user = Auth::user();
+            $user->loadMissing('skills');
             foreach ($projects as $proj) {
                 $proj->skill_match = $matcher->evaluateProjectMatch($user, $proj);
             }
@@ -140,7 +141,12 @@ class ProjectController extends Controller
      */
     public function show(Project $project): View
     {
-        $project->load(['owner', 'members', 'skills', 'githubActivities']);
+        $project->load([
+            'owner',
+            'members',
+            'skills',
+            'githubActivities' => fn ($q) => $q->latest('activity_at')->limit(20),
+        ]);
 
         // Lazy create conversation if it doesn't exist
         if (! $project->conversation) {
@@ -186,7 +192,11 @@ class ProjectController extends Controller
             $project->setRelation('conversation', $conversation);
         }
 
-        $project->load(['owner', 'members', 'githubActivities']);
+        $project->load([
+            'owner',
+            'members',
+            'githubActivities' => fn ($q) => $q->latest('activity_at')->limit(20),
+        ]);
 
         $messages = $project->conversation
             ? $project->conversation->messages()->with('user')->latest()->take(50)->get()->reverse()

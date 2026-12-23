@@ -25,7 +25,7 @@
         <div class="bg-white dark:bg-[#141414] p-4 rounded-xl shadow-card border border-stone-200/80 dark:border-stone-800 space-y-4">
             <h2 class="text-sm font-bold text-stone-900 dark:text-stone-100 mb-0">Daftar Mata Kuliah</h2>
             
-            <input type="text" wire:model.live="search" placeholder="Cari kode/nama mata kuliah..." 
+            <input type="text" wire:model.live.debounce.300ms="search" placeholder="Cari kode/nama mata kuliah..."
                 class="w-full px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-[#1a1917] text-stone-900 dark:text-stone-100 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600">
 
             <div class="space-y-2 max-h-[500px] overflow-y-auto pr-1 custom-scrollbar">

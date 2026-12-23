@@ -17,7 +17,6 @@ class ConversationSidebar extends Component
     public function updateActiveConversation($conversationId)
     {
         $this->currentConversationId = $conversationId;
-        $this->loadConversations();
     }
 
     public function mount($currentConversationId = null)
@@ -65,7 +64,7 @@ class ConversationSidebar extends Component
 
     public function updatedSearchQuery()
     {
-        $this->loadConversations();
+        // Filtering is done client-side via getFilteredConversationsProperty(); no DB query needed.
     }
 
     public function getFilteredConversationsProperty()

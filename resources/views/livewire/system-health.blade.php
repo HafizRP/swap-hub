@@ -1,4 +1,4 @@
-<div wire:poll.5s>
+<div wire:poll.30s>
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
         <div>
             <p class="text-stone-500 dark:text-stone-400 text-sm mb-0">Pemeriksaan kondisi layanan aplikasi secara real-time</p>

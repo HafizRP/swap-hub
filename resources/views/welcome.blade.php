@@ -12,21 +12,14 @@
 
     @include('partials.pwa-head')
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
-
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/welcome.js'])
 
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .font-mono-code {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
         }
         .craft-glass {
             background: rgba(255, 255, 255, 0.78);
@@ -143,10 +136,10 @@
             <!-- Social proof chip -->
             <div class="mt-10 flex items-center justify-center gap-3 text-xs text-stone-500 font-medium">
                 <div class="flex -space-x-2">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop&crop=faces&q=80" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=faces&q=80" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=faces&q=80" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
-                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop&crop=faces&q=80" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop&crop=faces&q=80" loading="lazy" decoding="async" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=faces&q=80" loading="lazy" decoding="async" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=faces&q=80" loading="lazy" decoding="async" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop&crop=faces&q=80" loading="lazy" decoding="async" class="w-7 h-7 rounded-full border-2 border-white object-cover shadow-sm" alt="Student">
                 </div>
                 <span>Dipercaya oleh <strong>2,480+</strong> mahasiswa aktif di 48 kampus seluruh Indonesia</span>
             </div>
@@ -342,7 +335,7 @@
                             <div class="p-4 rounded-lg bg-white border border-stone-200/80 shadow-xs flex flex-col justify-between">
                                 <div class="space-y-3">
                                     <div class="flex items-center gap-3">
-                                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop&q=80" class="w-9 h-9 rounded-full object-cover" alt="Student">
+                                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop&q=80" loading="lazy" decoding="async" class="w-9 h-9 rounded-full object-cover" alt="Student">
                                         <div>
                                             <p class="text-xs font-bold text-stone-900 mb-0">Fathia Azzahra</p>
                                             <p class="text-[10px] text-stone-400 mb-0">Desain Komunikasi Visual • UGM</p>
@@ -369,7 +362,7 @@
                             <div class="p-4 rounded-lg bg-white border border-stone-200/80 shadow-xs flex flex-col justify-between">
                                 <div class="space-y-3">
                                     <div class="flex items-center gap-3">
-                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&q=80" class="w-9 h-9 rounded-full object-cover" alt="Student">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&q=80" loading="lazy" decoding="async" class="w-9 h-9 rounded-full object-cover" alt="Student">
                                         <div>
                                             <p class="text-xs font-bold text-stone-900 mb-0">Bima Wicaksono</p>
                                             <p class="text-[10px] text-stone-400 mb-0">Teknik Informatika • ITS Surabaya</p>
@@ -608,7 +601,7 @@
                         &ldquo;Biasanya nyari anak desain buat tugas akhir susahnya minta ampun. Di Swap Hub ketemu partner dari DKV UGM yang pas banget visinya, dan aplikasi kami tembus juara di hackathon nasional.&rdquo;
                     </p>
                     <div class="flex items-center gap-3">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&q=80" class="w-10 h-10 rounded-full object-cover shadow-xs" alt="Arya">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&q=80" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover shadow-xs" alt="Arya">
                         <div>
                             <h5 class="text-sm font-bold text-stone-900 mb-0">Arya Wicaksono</h5>
                             <p class="text-xs text-stone-400 mb-0">Teknik Informatika • UI</p>
@@ -622,7 +615,7 @@
                         &ldquo;Fitur Google Calendar dan sinkronisasi GitHub bikin kerja tim berasa kerja di startup beneran. Gak ada lagi alasan lupa deadline atau tugas hilang di grup WhatsApp.&rdquo;
                     </p>
                     <div class="flex items-center gap-3">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80" class="w-10 h-10 rounded-full object-cover shadow-xs" alt="Cindy">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover shadow-xs" alt="Cindy">
                         <div>
                             <h5 class="text-sm font-bold text-stone-900 mb-0">Cindy Clarissa</h5>
                             <p class="text-xs text-stone-400 mb-0">Sistem Informasi • ITB</p>
@@ -636,7 +629,7 @@
                         &ldquo;Resume PDF otomatis yang diexport dari Swap Hub langsung saya lampirkan saat daftar magang. Recruiter sangat mengapresiasi karena ada bukti peer-review objektif.&rdquo;
                     </p>
                     <div class="flex items-center gap-3">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&q=80" class="w-10 h-10 rounded-full object-cover shadow-xs" alt="Fauzan">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&q=80" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover shadow-xs" alt="Fauzan">
                         <div>
                             <h5 class="text-sm font-bold text-stone-900 mb-0">Fauzan Rahman</h5>
                             <p class="text-xs text-stone-400 mb-0">Ilmu Komputer • UGM</p>

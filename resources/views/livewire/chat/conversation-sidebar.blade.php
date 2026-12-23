@@ -18,7 +18,7 @@
                 <a href="{{ route('chat', $conv['id']) }}" wire:navigate wire:key="conv-{{ $conv['id'] }}"
                     class="p-3.5 px-4 flex items-center gap-3 transition-colors no-underline {{ $conv['is_active'] ? 'bg-teal-50/70 dark:bg-teal-950/30 border-l-4 border-teal-600' : 'border-l-4 border-transparent hover:bg-stone-50 dark:hover:bg-stone-800/60' }}">
                     <div class="relative shrink-0">
-                        <img src="{{ $conv['avatar'] }}" class="w-10 h-10 rounded-lg object-cover border border-stone-200 dark:border-stone-700 shadow-xs" alt="{{ $conv['name'] }}">
+                        <img src="{{ $conv['avatar'] }}" loading="lazy" decoding="async" class="w-10 h-10 rounded-lg object-cover border border-stone-200 dark:border-stone-700 shadow-xs" alt="{{ $conv['name'] }}">
                         @if($conv['is_active'])
                             <div class="absolute -top-1 -left-1 bg-teal-600 text-white rounded-full w-4 h-4 border-2 border-white dark:border-stone-900 flex items-center justify-center text-[8px]">
                                 <i class="bi bi-check"></i>
