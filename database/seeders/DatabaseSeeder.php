@@ -2,6 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Conversation;
+use App\Models\GitHubActivity;
+use App\Models\Message;
+use App\Models\Project;
+use App\Models\Role;
+use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -17,12 +23,12 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Seed roles first
         $this->call(RoleSeeder::class);
-        $studentRole = \App\Models\Role::where('slug', 'student')->first();
-        $adminRole = \App\Models\Role::where('slug', 'admin')->first();
+        $studentRole = Role::where('slug', 'student')->first();
+        $adminRole = Role::where('slug', 'admin')->first();
 
         // 2. Seed skills
         $this->call(SkillSeeder::class);
-        $skills = \App\Models\Skill::all();
+        $skills = Skill::all();
 
         // 3. Create main test user (admin) if not exists
         $testUser = User::firstOrCreate(
@@ -66,7 +72,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // 5. Create Projects
-        $projects = \App\Models\Project::factory(10)
+        $projects = Project::factory(10)
             ->recycle($users->concat([$testUser]))
             ->create();
 
@@ -91,7 +97,7 @@ class DatabaseSeeder extends Seeder
             }
 
             // Create a conversation for the project
-            $conversation = \App\Models\Conversation::create([
+            $conversation = Conversation::create([
                 'type' => 'project',
                 'project_id' => $project->id,
                 'name' => $project->title.' Chat',
@@ -109,7 +115,7 @@ class DatabaseSeeder extends Seeder
                     $messageDate = now();
                 }
 
-                \App\Models\Message::factory()->create([
+                Message::factory()->create([
                     'conversation_id' => $conversation->id,
                     'user_id' => $members->concat([$project->owner])->random()->id,
                     'created_at' => $messageDate,
@@ -117,7 +123,7 @@ class DatabaseSeeder extends Seeder
             }
 
             // Seed some GitHub activity
-            \App\Models\GitHubActivity::factory(5)
+            GitHubActivity::factory(5)
                 ->recycle($project)
                 ->recycle($members->concat([$project->owner]))
                 ->create();

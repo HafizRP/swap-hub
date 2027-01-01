@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Skill;
 use Illuminate\Database\Seeder;
 
 class SkillSeeder extends Seeder
@@ -52,7 +53,7 @@ class SkillSeeder extends Seeder
         ];
 
         foreach ($skills as $skill) {
-            \App\Models\Skill::firstOrCreate(
+            Skill::firstOrCreate(
                 ['name' => $skill['name']],
                 $skill
             );

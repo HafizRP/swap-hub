@@ -9,9 +9,12 @@ use App\Http\Requests\ApplyProjectRequest;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Requests\ValidateMemberRequest;
+use App\Jobs\AddMemberToProjectCalendar;
+use App\Jobs\CreateProjectGoogleCalendar;
 use App\Mail\MemberValidated;
 use App\Mail\NewApplicationReceived;
 use App\Mail\ProjectMemberAdded;
+use App\Models\Conversation;
 use App\Models\Project;
 use App\Models\User;
 use App\Services\GitHubService;
@@ -115,7 +118,7 @@ class ProjectController extends Controller
             ]);
 
             // Auto-create project conversation
-            $conversation = \App\Models\Conversation::create([
+            $conversation = Conversation::create([
                 'type' => 'project',
                 'project_id' => $project->id,
                 'name' => $project->title.' Chat',
@@ -126,7 +129,7 @@ class ProjectController extends Controller
         });
 
         // Auto-create Google Calendar for this project
-        \App\Jobs\CreateProjectGoogleCalendar::dispatch($project);
+        CreateProjectGoogleCalendar::dispatch($project);
 
         // Auto-setup GitHub webhook if requested and user has GitHub token
         if ($request->boolean('setup_webhook') && ($validated['github_repo_url'] ?? null) && $user->github_token) {
@@ -150,7 +153,7 @@ class ProjectController extends Controller
 
         // Lazy create conversation if it doesn't exist
         if (! $project->conversation) {
-            $conversation = \App\Models\Conversation::create([
+            $conversation = Conversation::create([
                 'type' => 'project',
                 'project_id' => $project->id,
                 'name' => $project->title.' Chat',
@@ -183,7 +186,7 @@ class ProjectController extends Controller
         }
 
         if (! $project->conversation) {
-            $conversation = \App\Models\Conversation::create([
+            $conversation = Conversation::create([
                 'type' => 'project',
                 'project_id' => $project->id,
                 'name' => $project->title.' Chat',
@@ -288,7 +291,7 @@ class ProjectController extends Controller
         // Add member to project's Google Calendar
         $member = User::find($userId);
         if ($member) {
-            \App\Jobs\AddMemberToProjectCalendar::dispatch($project, $member, 'reader');
+            AddMemberToProjectCalendar::dispatch($project, $member, 'reader');
 
             // Send email notification to project owner
             if ($project->owner_id !== $userId && $project->owner?->email) {
@@ -377,7 +380,7 @@ class ProjectController extends Controller
         // Add accepted member to project's Google Calendar
         // Map project role → Google Calendar ACL role (valid: reader, writer, owner)
         $calendarRole = ($memberPivot->role === 'contributor') ? 'reader' : 'writer';
-        \App\Jobs\AddMemberToProjectCalendar::dispatch($project, $user, $calendarRole);
+        AddMemberToProjectCalendar::dispatch($project, $user, $calendarRole);
 
         return back()->with('status', 'application-accepted');
     }

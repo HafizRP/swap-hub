@@ -8,6 +8,7 @@ use App\Http\Requests\StoreSkillSwapRequest;
 use App\Models\Skill;
 use App\Models\SkillSwapRequest;
 use App\Models\User;
+use App\Services\SkillMatchingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -49,7 +50,7 @@ class SkillSwapController extends Controller
         $skills = Skill::orderBy('name')->get();
 
         if (Auth::check()) {
-            $matcher = app(\App\Services\SkillMatchingService::class);
+            $matcher = app(SkillMatchingService::class);
             $user = Auth::user();
             foreach ($requests as $item) {
                 $item->compatibility = $matcher->evaluateSkillSwapCompatibility($user, $item);

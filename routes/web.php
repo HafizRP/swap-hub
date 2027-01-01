@@ -1,10 +1,33 @@
 <?php
 
+use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BadgeController;
+use App\Http\Controllers\Admin\CodeReviewController;
+use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\CreditController;
+use App\Http\Controllers\Admin\SkillController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GitHubAuthController;
+use App\Http\Controllers\GitHubWebhookController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ResumeController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SkillSwapController;
+use App\Http\Controllers\UsabilitySurveyController;
+use App\Livewire\Campus\CodeReviewBounty;
+use App\Livewire\Campus\CourseTagging;
+use App\Livewire\Campus\CreditLedger;
+use App\Livewire\Campus\MilestoneRoadmap;
+use App\Livewire\Campus\StudentPortfolio;
+use App\Livewire\Campus\StudyDesk;
+use App\Livewire\Campus\TeamMatchmaker;
+use App\Livewire\Chat\ChatPage;
+use App\Livewire\SystemHealth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,7 +41,7 @@ Route::get('/readyz', [HealthController::class, 'readiness'])->name('readyz');
 Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/search/live', [\App\Http\Controllers\SearchController::class, 'live'])->name('search.live');
+    Route::get('/search/live', [SearchController::class, 'live'])->name('search.live');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -27,7 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/{user}', [ProfileController::class, 'show'])->name('profile.show');
     Route::post('/profile/skills', [ProfileController::class, 'addSkill'])->name('profile.skills.add');
     Route::delete('/profile/skills/{skill}', [ProfileController::class, 'removeSkill'])->name('profile.skills.remove');
-    Route::get('/profile/{user}/resume', [\App\Http\Controllers\ResumeController::class, 'download'])->name('profile.resume');
+    Route::get('/profile/{user}/resume', [ResumeController::class, 'download'])->name('profile.resume');
 
     // Projects
     Route::resource('projects', ProjectController::class);
@@ -43,81 +66,81 @@ Route::middleware('auth')->group(function () {
     Route::post('/projects/{project}/applications/{user}/reject', [ProjectController::class, 'rejectApplication'])->name('projects.applications.reject');
 
     // Skill Swaps
-    Route::get('/skills/swap', [\App\Http\Controllers\SkillSwapController::class, 'index'])->name('skills.swap.index');
-    Route::get('/skills/swap/create', [\App\Http\Controllers\SkillSwapController::class, 'create'])->name('skills.swap.create');
-    Route::post('/skills/swap', [\App\Http\Controllers\SkillSwapController::class, 'store'])->name('skills.swap.store');
-    Route::post('/skills/swap/{skillSwap}/accept', [\App\Http\Controllers\SkillSwapController::class, 'accept'])->name('skills.swap.accept');
-    Route::post('/skills/swap/{skillSwap}/complete', [\App\Http\Controllers\SkillSwapController::class, 'complete'])->name('skills.swap.complete');
-    Route::post('/skills/swap/{skillSwap}/cancel', [\App\Http\Controllers\SkillSwapController::class, 'cancel'])->name('skills.swap.cancel');
+    Route::get('/skills/swap', [SkillSwapController::class, 'index'])->name('skills.swap.index');
+    Route::get('/skills/swap/create', [SkillSwapController::class, 'create'])->name('skills.swap.create');
+    Route::post('/skills/swap', [SkillSwapController::class, 'store'])->name('skills.swap.store');
+    Route::post('/skills/swap/{skillSwap}/accept', [SkillSwapController::class, 'accept'])->name('skills.swap.accept');
+    Route::post('/skills/swap/{skillSwap}/complete', [SkillSwapController::class, 'complete'])->name('skills.swap.complete');
+    Route::post('/skills/swap/{skillSwap}/cancel', [SkillSwapController::class, 'cancel'])->name('skills.swap.cancel');
 
     // Chat - Full Livewire SPA
-    Route::get('/chat/{conversation?}', \App\Livewire\Chat\ChatPage::class)->name('chat');
+    Route::get('/chat/{conversation?}', ChatPage::class)->name('chat');
     Route::post('/chat/direct/{user}', [ChatController::class, 'createDirectConversation'])->name('chat.direct');
     Route::post('/messages', [ChatController::class, 'storeMessage'])->name('messages.store');
 
     // Campus Features
-    Route::get('/campus/credits', \App\Livewire\Campus\CreditLedger::class)->name('campus.credits');
-    Route::get('/campus/code-reviews', \App\Livewire\Campus\CodeReviewBounty::class)->name('campus.code-reviews');
-    Route::get('/campus/study-desk', \App\Livewire\Campus\StudyDesk::class)->name('campus.study-desk');
-    Route::get('/campus/courses', \App\Livewire\Campus\CourseTagging::class)->name('campus.courses');
-    Route::get('/projects/{project}/matchmaker', \App\Livewire\Campus\TeamMatchmaker::class)->name('projects.matchmaker');
-    Route::get('/projects/{project}/milestones', \App\Livewire\Campus\MilestoneRoadmap::class)->name('projects.milestones');
-    Route::get('/portfolio/{user}', \App\Livewire\Campus\StudentPortfolio::class)->name('portfolio.show');
+    Route::get('/campus/credits', CreditLedger::class)->name('campus.credits');
+    Route::get('/campus/code-reviews', CodeReviewBounty::class)->name('campus.code-reviews');
+    Route::get('/campus/study-desk', StudyDesk::class)->name('campus.study-desk');
+    Route::get('/campus/courses', CourseTagging::class)->name('campus.courses');
+    Route::get('/projects/{project}/matchmaker', TeamMatchmaker::class)->name('projects.matchmaker');
+    Route::get('/projects/{project}/milestones', MilestoneRoadmap::class)->name('projects.milestones');
+    Route::get('/portfolio/{user}', StudentPortfolio::class)->name('portfolio.show');
 
     // System Usability Scale (SUS) Survey
-    Route::get('/usability-survey', [\App\Http\Controllers\UsabilitySurveyController::class, 'create'])->name('survey.sus');
-    Route::post('/usability-survey', [\App\Http\Controllers\UsabilitySurveyController::class, 'store'])->name('survey.sus.store');
+    Route::get('/usability-survey', [UsabilitySurveyController::class, 'create'])->name('survey.sus');
+    Route::post('/usability-survey', [UsabilitySurveyController::class, 'store'])->name('survey.sus.store');
 })->middleware('verified');
 
 // Admin Routes
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
     // User Management
-    Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
-    Route::post('users/{user}/toggle-role', [\App\Http\Controllers\Admin\UserController::class, 'toggleRole'])->name('users.toggle-role');
-    Route::post('users/{user}/toggle-suspension', [\App\Http\Controllers\Admin\UserController::class, 'toggleSuspension'])->name('users.toggle-suspension');
+    Route::resource('users', UserController::class);
+    Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
+    Route::post('users/{user}/toggle-suspension', [UserController::class, 'toggleSuspension'])->name('users.toggle-suspension');
 
     // Project Management
-    Route::resource('projects', \App\Http\Controllers\Admin\ProjectController::class);
-    Route::post('projects/{project}/archive', [\App\Http\Controllers\Admin\ProjectController::class, 'archive'])->name('projects.archive');
+    Route::resource('projects', App\Http\Controllers\Admin\ProjectController::class);
+    Route::post('projects/{project}/archive', [App\Http\Controllers\Admin\ProjectController::class, 'archive'])->name('projects.archive');
     // Credit & Bounty Moderation
-    Route::get('/credits', [\App\Http\Controllers\Admin\CreditController::class, 'index'])->name('credits.index');
-    Route::post('/credits/adjust', [\App\Http\Controllers\Admin\CreditController::class, 'adjust'])->name('credits.adjust');
-    Route::get('/code-reviews', [\App\Http\Controllers\Admin\CodeReviewController::class, 'index'])->name('code-reviews.index');
-    Route::post('/code-reviews/{codeReview}/cancel', [\App\Http\Controllers\Admin\CodeReviewController::class, 'cancel'])->name('code-reviews.cancel');
+    Route::get('/credits', [CreditController::class, 'index'])->name('credits.index');
+    Route::post('/credits/adjust', [CreditController::class, 'adjust'])->name('credits.adjust');
+    Route::get('/code-reviews', [CodeReviewController::class, 'index'])->name('code-reviews.index');
+    Route::post('/code-reviews/{codeReview}/cancel', [CodeReviewController::class, 'cancel'])->name('code-reviews.cancel');
 
     // Skill Swap Moderation
-    Route::get('/swaps', [\App\Http\Controllers\Admin\SkillSwapController::class, 'index'])->name('swaps.index');
-    Route::post('/swaps/{skillSwap}/cancel', [\App\Http\Controllers\Admin\SkillSwapController::class, 'cancel'])->name('swaps.cancel');
-    Route::post('/swaps/{skillSwap}/complete', [\App\Http\Controllers\Admin\SkillSwapController::class, 'complete'])->name('swaps.complete');
+    Route::get('/swaps', [App\Http\Controllers\Admin\SkillSwapController::class, 'index'])->name('swaps.index');
+    Route::post('/swaps/{skillSwap}/cancel', [App\Http\Controllers\Admin\SkillSwapController::class, 'cancel'])->name('swaps.cancel');
+    Route::post('/swaps/{skillSwap}/complete', [App\Http\Controllers\Admin\SkillSwapController::class, 'complete'])->name('swaps.complete');
 
     // Campus Master Data
-    Route::resource('skills', \App\Http\Controllers\Admin\SkillController::class)->except(['create', 'show', 'edit']);
-    Route::resource('courses', \App\Http\Controllers\Admin\CourseController::class)->except(['create', 'show', 'edit']);
-    Route::resource('badges', \App\Http\Controllers\Admin\BadgeController::class)->except(['create', 'show', 'edit']);
-    Route::post('/badges/assign', [\App\Http\Controllers\Admin\BadgeController::class, 'assign'])->name('badges.assign');
+    Route::resource('skills', SkillController::class)->except(['create', 'show', 'edit']);
+    Route::resource('courses', CourseController::class)->except(['create', 'show', 'edit']);
+    Route::resource('badges', BadgeController::class)->except(['create', 'show', 'edit']);
+    Route::post('/badges/assign', [BadgeController::class, 'assign'])->name('badges.assign');
 
     // Audit Trail
-    Route::get('/audit-logs', [\App\Http\Controllers\Admin\AuditLogController::class, 'index'])->name('audit-logs.index');
+    Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
     // System Health
-    Route::get('/system-health', \App\Livewire\SystemHealth::class)->name('health.index');
+    Route::get('/system-health', SystemHealth::class)->name('health.index');
 
     // Usability Scale Report (Academic Research)
-    Route::get('/usability', [\App\Http\Controllers\UsabilitySurveyController::class, 'adminReport'])->name('usability.index');
+    Route::get('/usability', [UsabilitySurveyController::class, 'adminReport'])->name('usability.index');
 });
 
 // GitHub OAuth
-Route::get('/auth/github', [\App\Http\Controllers\GitHubAuthController::class, 'redirect'])->name('auth.github');
-Route::get('/auth/github/callback', [\App\Http\Controllers\GitHubAuthController::class, 'callback']);
+Route::get('/auth/github', [GitHubAuthController::class, 'redirect'])->name('auth.github');
+Route::get('/auth/github/callback', [GitHubAuthController::class, 'callback']);
 
 // Google OAuth
-Route::get('/auth/google', [\App\Http\Controllers\GoogleAuthController::class, 'redirect'])->name('auth.google');
-Route::get('/auth/google/callback', [\App\Http\Controllers\GoogleAuthController::class, 'callback']);
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
 // GitHub Webhook (Excluded from CSRF)
-Route::post('/webhooks/github', [\App\Http\Controllers\GitHubWebhookController::class, 'handle'])->middleware('throttle:60,1')->name('github.webhook');
+Route::post('/webhooks/github', [GitHubWebhookController::class, 'handle'])->middleware('throttle:60,1')->name('github.webhook');
 
 // PWA Routes
 Route::get('/manifest.json', function () {

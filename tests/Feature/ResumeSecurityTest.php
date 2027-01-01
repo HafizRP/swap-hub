@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\ResumeController;
+use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -47,7 +48,7 @@ class ResumeSecurityTest extends TestCase
     public function test_admin_or_team_member_can_download_resume(): void
     {
         $targetUser = User::factory()->create();
-        $adminRole = \App\Models\Role::where('slug', 'admin')->first();
+        $adminRole = Role::where('slug', 'admin')->first();
         $adminUser = User::factory()->create();
         $adminUser->role()->associate($adminRole)->save();
 

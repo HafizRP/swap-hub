@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Project;
 
+use App\Models\MessageAttachment;
 use App\Models\Project;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -27,7 +28,7 @@ class FileBrowser extends Component
             return collect([]);
         }
 
-        return \App\Models\MessageAttachment::query()
+        return MessageAttachment::query()
             ->whereHas('message', function ($q) {
                 $q->where('conversation_id', $this->project->conversation->id);
             })

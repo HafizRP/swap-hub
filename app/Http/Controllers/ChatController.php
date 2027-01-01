@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Events\MessageSent;
 use App\Http\Requests\StoreMessageRequest;
 use App\Models\Conversation;
+use App\Models\Message;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -55,13 +57,13 @@ class ChatController extends Controller
             abort(403, 'Anda bukan peserta percakapan ini.');
         }
 
-        $message = \App\Models\Message::create([
+        $message = Message::create([
             'conversation_id' => $conversation->id,
             'user_id' => Auth::id(),
             'content' => trim($request->message),
         ]);
 
-        event(new \App\Events\MessageSent($message));
+        event(new MessageSent($message));
 
         return back()->with('status', 'message-sent');
     }
