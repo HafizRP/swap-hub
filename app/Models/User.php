@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -18,22 +21,22 @@ use Illuminate\Notifications\Notifiable;
  * @property string $email
  * @property int $credits
  * @property int $reputation_points
- * @property \Carbon\Carbon|null $suspended_at
+ * @property Carbon|null $suspended_at
  * @property string|null $suspension_reason
- * @property-read \App\Models\Role|null $role
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Project> $projects
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Project> $ownedProjects
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Skill> $skills
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Badge> $badges
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Course> $courses
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Task> $assignedTasks
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Conversation> $conversations
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Message> $messages
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GitHubActivity> $githubActivities
+ * @property-read Role|null $role
+ * @property-read Collection<int, Project> $projects
+ * @property-read Collection<int, Project> $ownedProjects
+ * @property-read Collection<int, Skill> $skills
+ * @property-read Collection<int, Badge> $badges
+ * @property-read Collection<int, Course> $courses
+ * @property-read Collection<int, Task> $assignedTasks
+ * @property-read Collection<int, Conversation> $conversations
+ * @property-read Collection<int, Message> $messages
+ * @property-read Collection<int, GitHubActivity> $githubActivities
  */
 class User extends Authenticatable implements MustVerifyEmail
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**

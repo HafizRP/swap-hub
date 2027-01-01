@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -28,7 +29,7 @@ class GoogleAuthController extends Controller
             $user = User::where('email', $googleUser->getEmail())->first();
 
             if (! $user) {
-                $studentRole = \App\Models\Role::where('slug', 'student')->first();
+                $studentRole = Role::where('slug', 'student')->first();
 
                 // Register new user
                 $user = User::create([

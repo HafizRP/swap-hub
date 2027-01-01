@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Models\ProjectMember;
 use App\Models\SkillSwapRequest;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 
 class StudentPortfolioService
 {
@@ -15,9 +16,9 @@ class StudentPortfolioService
      *
      * @return array{
      *     user: User,
-     *     skills: \Illuminate\Database\Eloquent\Collection,
-     *     verified_projects: \Illuminate\Database\Eloquent\Collection,
-     *     badges: \Illuminate\Database\Eloquent\Collection,
+     *     skills: Collection,
+     *     verified_projects: Collection,
+     *     badges: Collection,
      *     completed_skill_swaps_count: int,
      *     github_activity_count: int
      * }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
@@ -42,7 +43,7 @@ class GitHubAuthController extends Controller
             $user = User::where('email', $githubUser->getEmail())->first();
 
             if (! $user) {
-                $studentRole = \App\Models\Role::where('slug', 'student')->first();
+                $studentRole = Role::where('slug', 'student')->first();
 
                 // Auto-register new user
                 $user = User::create([

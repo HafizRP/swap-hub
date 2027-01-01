@@ -6,6 +6,7 @@ use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery;
 use Tests\TestCase;
@@ -29,7 +30,7 @@ class OAuthRoleAssignmentTest extends TestCase
         $githubUser->shouldReceive('getName')->andReturn('Octo Student');
         $githubUser->shouldReceive('getEmail')->andReturn('octostudent@example.com');
 
-        $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
+        $provider = Mockery::mock(Provider::class);
         $provider->shouldReceive('user')->andReturn($githubUser);
 
         Socialite::shouldReceive('driver')->with('github')->andReturn($provider);
@@ -53,7 +54,7 @@ class OAuthRoleAssignmentTest extends TestCase
         $googleUser->shouldReceive('getEmail')->andReturn('googlestudent@example.com');
         $googleUser->shouldReceive('getAvatar')->andReturn('https://lh3.googleusercontent.com/avatar.jpg');
 
-        $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
+        $provider = Mockery::mock(Provider::class);
         $provider->shouldReceive('user')->andReturn($googleUser);
 
         Socialite::shouldReceive('driver')->with('google')->andReturn($provider);

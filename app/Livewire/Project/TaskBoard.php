@@ -5,6 +5,7 @@ namespace App\Livewire\Project;
 use App\Jobs\CreateGoogleCalendarEvent;
 use App\Models\Project;
 use App\Models\Task;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
 class TaskBoard extends Component
@@ -80,7 +81,7 @@ class TaskBoard extends Component
         $this->authorizeMember();
 
         if (! in_array($newStatus, ['todo', 'in_progress', 'done'], true)) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+            throw ValidationException::withMessages([
                 'status' => 'Invalid task status.',
             ]);
         }

@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Chat;
 
+use App\Events\MessageSent;
 use App\Models\Conversation;
+use App\Models\Task;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -64,7 +66,7 @@ class ChatPage extends Component
         $this->quickTasks = [];
 
         if ($this->conversation && $this->conversation->type === 'project' && $this->conversation->project) {
-            $this->quickTasks = \App\Models\Task::where('project_id', $this->conversation->project->id)
+            $this->quickTasks = Task::where('project_id', $this->conversation->project->id)
                 ->where('assigned_to', auth()->id())
                 ->where('status', '!=', 'done')
                 ->latest()
@@ -198,7 +200,7 @@ class ChatPage extends Component
         }
 
         // Broadcast event
-        broadcast(new \App\Events\MessageSent($message))->toOthers();
+        broadcast(new MessageSent($message))->toOthers();
 
         // Add to local messages
         $this->messages[] = [
