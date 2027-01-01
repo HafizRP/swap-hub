@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
@@ -9,22 +10,24 @@ abstract class TestCase extends BaseTestCase
 {
     public function createApplication()
     {
-        putenv('DB_CONNECTION=sqlite');
-        putenv('DB_DATABASE=:memory:');
-        putenv('BROADCAST_CONNECTION=null');
-        putenv('BROADCAST_DRIVER=null');
-        $_ENV['DB_CONNECTION'] = 'sqlite';
-        $_ENV['DB_DATABASE'] = ':memory:';
-        $_ENV['BROADCAST_CONNECTION'] = 'null';
-        $_ENV['BROADCAST_DRIVER'] = 'null';
-        $_SERVER['DB_CONNECTION'] = 'sqlite';
-        $_SERVER['DB_DATABASE'] = ':memory:';
-        $_SERVER['BROADCAST_CONNECTION'] = 'null';
-        $_SERVER['BROADCAST_DRIVER'] = 'null';
+        $overrides = [
+            'DB_CONNECTION' => 'sqlite',
+            'DB_DATABASE' => ':memory:',
+            'BROADCAST_CONNECTION' => 'null',
+            'BROADCAST_DRIVER' => 'null',
+            'SESSION_DRIVER' => 'array',
+            'QUEUE_CONNECTION' => 'sync',
+        ];
+
+        foreach ($overrides as $key => $value) {
+            putenv("{$key}={$value}");
+            $_ENV[$key] = $value;
+            $_SERVER[$key] = $value;
+        }
 
         $app = require __DIR__.'/../bootstrap/app.php';
 
-        $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+        $app->make(Kernel::class)->bootstrap();
 
         return $app;
     }
